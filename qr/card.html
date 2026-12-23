@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tulips — QR card</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    /* Print-ready A6 card (105 x 148 mm). Print at 100% scale, no margins. */
+    @page { size: A6 portrait; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #e9e6e1; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .card {
+      width: 105mm;
+      height: 148mm;
+      padding: 9mm 10mm;
+      background: #0d0d0d;
+      color: #f2d5dc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.25);
+    }
+    .art {
+      width: 46mm;
+      height: 46mm;
+      object-fit: cover;
+      object-position: 50% 42%;
+      image-rendering: pixelated;
+      border-radius: 2mm;
+    }
+    .qr {
+      width: 60mm;
+      height: 60mm;
+      background: #fff;
+      display: block;
+    }
+    .line {
+      margin: 0;
+      font-size: 13pt;
+      letter-spacing: 0.02em;
+      text-align: center;
+    }
+    @media print {
+      html, body { background: #0d0d0d; }
+      body { min-height: 0; display: block; }
+      .card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="art" src="../assets/fallback.png" alt="Pixel tulip bouquet">
+    <img class="qr" src="./qr.svg" alt="QR code">
+    <p class="line">Утсаараа уншуулаарай</p>
+  </main>
+</body>
+</html>
