@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0d0d">
+  <meta name="color-scheme" content="dark">
+  <title>Tulips</title>
+  <meta name="description" content="A bouquet of pink pixel tulips that builds itself out of glowing character tiles.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tulips">
+  <meta property="og:description" content="A bouquet of pink pixel tulips that builds itself.">
+  <meta property="og:url" content="https://mrkenz1.github.io/tulip-bouquet-2/">
+  <meta property="og:image" content="https://mrkenz1.github.io/tulip-bouquet-2/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./src/main.js"></script>
+  <script>
+    // Browsers too old to run the module still get the static picture.
+    addEventListener('load', function () {
+      setTimeout(function () {
+        if (window.__booted) return;
+        document.documentElement.className += ' nogl';
+        var img = document.getElementById('fallback');
+        if (!img.getAttribute('src')) img.src = './assets/fallback.png';
+      }, 1500);
+    });
+  </script>
+</head>
+<body>
+  <main id="app">
+    <section id="stage" aria-label="A bouquet of pink tulips made of small glowing character tiles">
+      <canvas id="scene"></canvas>
+      <img id="fallback" alt="A bouquet of pink tulips made of small character tiles">
+      <noscript><img class="nojs" src="./assets/fallback.png" alt="A bouquet of pink tulips made of small character tiles"></noscript>
+      <p id="title" hidden></p>
+      <p id="message" hidden></p>
+    </section>
+    <section id="code" aria-hidden="true">
+      <div id="code-lines"></div>
+    </section>
+  </main>
+</body>
+</html>
